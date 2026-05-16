@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automate Your Business — Free Strategy Call</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface-2: #1a1a1a;
+      --border: rgba(255,255,255,0.08);
+      --text: #ffffff;
+      --text-dim: rgba(255,255,255,0.55);
+      --text-muted: rgba(255,255,255,0.35);
+      --accent: #0ea5e9;
+      --accent-light: #38bdf8;
+      --accent-glow: rgba(14,165,233,0.25);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 40px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav.scrolled {
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 800; letter-spacing: -0.03em;
+    }
+    .nav-logo span { color: var(--accent-light); }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--text-dim);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-family: var(--font); font-size: 14px; font-weight: 600;
+      background: var(--accent); color: white;
+      padding: 10px 24px; border-radius: 8px; border: none; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .nav-cta:hover {
+      background: var(--accent-light);
+      box-shadow: 0 0 24px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+    .nav-hamburger {
+      display: none; background: none; border: none; cursor: pointer; padding: 6px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px; background: white;
+      margin: 5px 0; transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-video video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.2) brightness(1.15) contrast(1.05);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(180deg,
+          rgba(10,10,10,0.55) 0%,
+          rgba(10,10,10,0.45) 30%,
+          rgba(10,10,10,0.45) 55%,
+          rgba(10,10,10,0.75) 80%,
+          rgba(10,10,10,1) 100%
+        );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      max-width: 820px; padding: 0 28px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px; padding: 8px 20px 8px 12px;
+      font-size: 13px; font-weight: 500; color: var(--text-dim);
+      margin-bottom: 32px;
+      backdrop-filter: blur(12px);
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-light);
+      box-shadow: 0 0 8px var(--accent-glow);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 76px);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 24px;
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.8s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--accent-light), #7dd3fc, #bae6fd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: clamp(17px, 2vw, 20px);
+      color: var(--text-dim); line-height: 1.7;
+      max-width: 580px; margin: 0 auto 40px;
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.8s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; flex-wrap: wrap;
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.8s 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font); font-weight: 600; font-size: 16px;
+      border: none; border-radius: 12px; cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: white;
+      padding: 18px 36px;
+      box-shadow: 0 0 0 0 var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px var(--accent-glow), 0 0 0 1px rgba(14,165,233,0.3);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: var(--text-dim);
+      padding: 18px 36px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.1); color: white;
+      transform: translateY(-2px);
+    }
+    .btn svg { width: 18px; height: 18px; }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-indicator {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0; animation: fadeUp 0.8s 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .scroll-indicator span {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .scroll-line {
+      width: 1px; height: 40px; background: rgba(255,255,255,0.15);
+      position: relative; overflow: hidden;
+    }
+    .scroll-line::after {
+      content: ''; position: absolute; top: -100%; left: 0;
+      width: 100%; height: 50%; background: var(--accent-light);
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+
+    /* ── SECTIONS COMMON ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+    .section { padding: 120px 0; position: relative; }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent-light);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-size: clamp(32px, 4vw, 48px); font-weight: 800;
+      line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 20px;
+    }
+    .section-desc {
+      font-size: 18px; color: var(--text-dim); line-height: 1.7;
+      max-width: 540px;
+    }
+
+    /* ── LOGO BAR ── */
+    .logo-bar {
+      padding: 60px 0 0;
+      text-align: center;
+    }
+    .logo-bar p {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 32px;
+    }
+    .logo-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 48px; flex-wrap: wrap; opacity: 0.35;
+    }
+    .logo-row svg { height: 24px; width: auto; }
+
+    /* ── PROBLEMS ── */
+    .problems { background: var(--bg); }
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 56px;
+    }
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px 32px;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .problem-card:hover {
+      border-color: rgba(14,165,233,0.2);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+    }
+    .problem-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(14,165,233,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .problem-icon svg { width: 24px; height: 24px; color: var(--accent-light); }
+    .problem-card h3 {
+      font-size: 18px; font-weight: 700; margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .problem-card p {
+      font-size: 15px; color: var(--text-dim); line-height: 1.7;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--surface); }
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0; margin-top: 64px;
+      position: relative;
+    }
+    .how-step {
+      text-align: center; padding: 40px 32px;
+      position: relative;
+    }
+    .how-step::after {
+      content: ''; position: absolute; top: 48px; right: 0;
+      width: 1px; height: 60px;
+      background: linear-gradient(180deg, var(--border) 0%, transparent 100%);
+    }
+    .how-step:last-child::after { display: none; }
+    .step-number {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; margin: 0 auto 28px;
+      box-shadow: 0 0 32px var(--accent-glow);
+    }
+    .how-step h3 {
+      font-size: 20px; font-weight: 700; margin-bottom: 12px;
+    }
+    .how-step p {
+      font-size: 15px; color: var(--text-dim); line-height: 1.7;
+      max-width: 280px; margin: 0 auto;
+    }
+
+    /* ── FEATURES ── */
+    .features { background: var(--bg); }
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      margin-top: 56px;
+    }
+    .feature-row + .feature-row { margin-top: 100px; }
+    .feature-row.reverse .feature-visual { order: -1; }
+    .feature-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 48px;
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .feature-visual::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 30%, var(--accent-glow), transparent 60%);
+      opacity: 0.5;
+    }
+    .feature-content .section-label { margin-bottom: 12px; }
+    .feature-content h3 {
+      font-size: clamp(26px, 3vw, 36px); font-weight: 800;
+      line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 20px;
+    }
+    .feature-content p {
+      font-size: 16px; color: var(--text-dim); line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .feature-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 15px; color: var(--text-dim);
+    }
+    .feature-list li svg { width: 20px; height: 20px; color: var(--accent-light); flex-shrink: 0; }
+
+    /* ── METRICS ── */
+    .metrics {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .metric {
+      text-align: center; padding: 60px 20px;
+      position: relative;
+    }
+    .metric::after {
+      content: ''; position: absolute; top: 50%; right: 0;
+      transform: translateY(-50%);
+      width: 1px; height: 48px;
+      background: var(--border);
+    }
+    .metric:last-child::after { display: none; }
+    .metric-value {
+      font-size: clamp(36px, 4vw, 52px); font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 8px;
+    }
+    .metric-label {
+      font-size: 14px; color: var(--text-muted); font-weight: 500;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--bg); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 56px;
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px 32px;
+      transition: all 0.35s;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(14,165,233,0.15);
+    }
+    .testimonial-stars {
+      display: flex; gap: 4px; margin-bottom: 20px;
+    }
+    .testimonial-stars svg { width: 16px; height: 16px; color: #f59e0b; }
+    .testimonial-card blockquote {
+      font-size: 15px; color: var(--text-dim); line-height: 1.8;
+      margin-bottom: 24px; font-style: normal;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; color: white;
+    }
+    .testimonial-name { font-size: 15px; font-weight: 600; }
+    .testimonial-role { font-size: 13px; color: var(--text-muted); }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: var(--bg);
+      padding: 140px 0;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .final-cta::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      opacity: 0.4;
+    }
+    .final-cta .container { position: relative; z-index: 1; }
+    .final-cta h2 {
+      font-size: clamp(36px, 5vw, 56px); font-weight: 800;
+      line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 20px;
+    }
+    .final-cta p {
+      font-size: 18px; color: var(--text-dim); line-height: 1.7;
+      max-width: 520px; margin: 0 auto 40px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-text {
+      font-size: 14px; color: var(--text-muted);
+    }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a {
+      font-size: 14px; color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes scroll-pulse {
+      0% { top: -100%; }
+      100% { top: 200%; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── VISUAL DECORATIONS ── */
+    .glow-orb {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      filter: blur(80px); opacity: 0.12;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: block; }
+      .problems-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .how-grid { grid-template-columns: 1fr; gap: 24px; }
+      .how-step::after { display: none; }
+      .feature-row { grid-template-columns: 1fr; gap: 40px; }
+      .feature-row.reverse .feature-visual { order: 0; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric::after { display: none; }
+      .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; right: 0;
+      background: rgba(10,10,10,0.95); backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 28px 28px; z-index: 99;
+      flex-direction: column; gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 16px; font-weight: 500; color: var(--text-dim);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: white; }
+    .mobile-menu .btn { margin-top: 12px; justify-content: center; }
+
+    /* ── FEATURE VISUAL GRAPHICS ── */
+    .vis-bars {
+      display: flex; align-items: flex-end; gap: 12px; height: 160px;
+      position: relative; z-index: 1;
+    }
+    .vis-bar {
+      width: 32px; border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--accent-light), var(--accent));
+      opacity: 0; transform: scaleY(0); transform-origin: bottom;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .vis-bars.animate .vis-bar {
+      opacity: 1; transform: scaleY(1);
+    }
+
+    .vis-workflow {
+      display: flex; align-items: center; gap: 20px;
+      position: relative; z-index: 1;
+    }
+    .vis-node {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: scale(0.5);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .vis-node svg { width: 28px; height: 28px; color: var(--accent-light); }
+    .vis-connector {
+      width: 32px; height: 2px; background: var(--border);
+      opacity: 0; transition: opacity 0.4s 0.3s;
+    }
+    .vis-workflow.animate .vis-node { opacity: 1; transform: scale(1); }
+    .vis-workflow.animate .vis-connector { opacity: 1; }
+    .vis-workflow.animate .vis-node:nth-child(3) { transition-delay: 0.15s; }
+    .vis-workflow.animate .vis-node:nth-child(5) { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Auto<span>Ops</span></a>
+      <div class="nav-links">
+        <a href="#problems">Why Automate</a>
+        <a href="#how">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#results">Results</a>
+      </div>
+      <a href="#book" class="nav-cta btn">Book Free Call</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#problems">Why Automate</a>
+    <a href="#how">How It Works</a>
+    <a href="#features">Features</a>
+    <a href="#results">Results</a>
+    <a href="#book" class="btn btn-primary" style="margin-top:12px; justify-content:center;">Book Free Call</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-video">
+      <video autoplay muted loop playsinline>
+        <source src="hero-video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Limited spots available this month
+      </div>
+      <h1>Stop Running Your Business.<br><span class="gradient">Let It Run Itself.</span></h1>
+      <p>We build custom automation systems that eliminate repetitive tasks, reduce errors, and free you to focus on growth — not grunt work.</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-primary">
+          Book Your Free Strategy Call
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="#how" class="btn btn-ghost">See How It Works</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="logo-bar container reveal">
+    <p>Trusted by business owners across industries</p>
+    <div class="logo-row">
+      <svg viewBox="0 0 120 24" fill="currentColor"><rect x="0" y="8" width="24" height="8" rx="2" opacity=".5"/><rect x="30" y="4" width="60" height="4" rx="2" opacity=".4"/><rect x="30" y="12" width="40" height="4" rx="2" opacity=".3"/></svg>
+      <svg viewBox="0 0 120 24" fill="currentColor"><circle cx="12" cy="12" r="10" opacity=".4"/><rect x="28" y="4" width="60" height="4" rx="2" opacity=".4"/><rect x="28" y="12" width="50" height="4" rx="2" opacity=".3"/></svg>
+      <svg viewBox="0 0 120 24" fill="currentColor"><polygon points="12,2 22,22 2,22" opacity=".4"/><rect x="30" y="4" width="55" height="4" rx="2" opacity=".4"/><rect x="30" y="12" width="45" height="4" rx="2" opacity=".3"/></svg>
+      <svg viewBox="0 0 120 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="4" opacity=".4"/><rect x="30" y="4" width="65" height="4" rx="2" opacity=".4"/><rect x="30" y="12" width="42" height="4" rx="2" opacity=".3"/></svg>
+      <svg viewBox="0 0 120 24" fill="currentColor"><rect x="0" y="8" width="24" height="8" rx="10" opacity=".4"/><rect x="30" y="4" width="58" height="4" rx="2" opacity=".4"/><rect x="30" y="12" width="48" height="4" rx="2" opacity=".3"/></svg>
+    </div>
+  </div>
+
+  <!-- PROBLEMS -->
+  <section class="section problems" id="problems">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">The Problem</p>
+        <h2 class="section-heading">You Didn't Start a Business<br>to Do Busywork</h2>
+        <p class="section-desc">Most business owners spend 60% of their day on tasks a system could handle. Here's what's quietly draining your time and revenue.</p>
+      </div>
+      <div class="problems-grid">
+        <div class="problem-card reveal reveal-delay-1">
+          <div class="problem-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          </div>
+          <h3>Hours Lost to Manual Work</h3>
+          <p>Data entry, follow-ups, scheduling, invoicing — you're doing the same repetitive tasks every single day instead of growing your business.</p>
+        </div>
+        <div class="problem-card reveal reveal-delay-2">
+          <div class="problem-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/></svg>
+          </div>
+          <h3>Costly Human Errors</h3>
+          <p>Missed appointments, wrong invoices, forgotten follow-ups. Every mistake costs you money and erodes the trust you've worked hard to build.</p>
+        </div>
+        <div class="problem-card reveal reveal-delay-3">
+          <div class="problem-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></svg>
+          </div>
+          <h3>Growth Hitting a Ceiling</h3>
+          <p>You can't scale what depends on you. Without systems, every new client means more of your personal time — until there's none left.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how" id="how">
+    <div class="container">
+      <div style="text-align:center;" class="reveal">
+        <p class="section-label">How It Works</p>
+        <h2 class="section-heading">From Chaos to Autopilot<br>in Three Steps</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step reveal reveal-delay-1">
+          <div class="step-number">1</div>
+          <h3>Free Strategy Call</h3>
+          <p>We audit your current workflows, identify bottlenecks, and map out exactly where automation will save you the most time and money.</p>
+        </div>
+        <div class="how-step reveal reveal-delay-2">
+          <div class="step-number">2</div>
+          <h3>Custom Build</h3>
+          <p>We design and build automation systems tailored to your business — no cookie-cutter templates. Everything integrates with your existing tools.</p>
+        </div>
+        <div class="how-step reveal reveal-delay-3">
+          <div class="step-number">3</div>
+          <h3>Launch & Optimize</h3>
+          <p>Your systems go live with ongoing support. We monitor performance, refine workflows, and scale automation as your business grows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="feature-row reveal">
+        <div class="feature-content">
+          <p class="section-label">Workflow Automation</p>
+          <h3>Eliminate Repetitive Tasks Overnight</h3>
+          <p>From lead capture to invoicing, we automate the workflows that eat up your day so your team can focus on what actually moves the needle.</p>
+          <ul class="feature-list">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              Automated lead follow-up sequences
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              Smart scheduling and appointment reminders
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              Auto-generated invoices and payment tracking
+            </li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="vis-workflow" id="visWorkflow">
+            <div class="vis-node">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+            </div>
+            <div class="vis-connector"></div>
+            <div class="vis-node">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+            </div>
+            <div class="vis-connector"></div>
+            <div class="vis-node">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row reverse reveal">
+        <div class="feature-content">
+          <p class="section-label">Smart Integrations</p>
+          <h3>Connect Every Tool You Already Use</h3>
+          <p>Your CRM, calendar, email, payment processor — we wire everything together so data flows seamlessly without manual handoffs.</p>
+          <ul class="feature-list">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              CRM, email, and calendar sync
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              Real-time reporting dashboards
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              Zero data silos — one source of truth
+            </li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="vis-bars" id="visBars">
+            <div class="vis-bar" style="height:40%"></div>
+            <div class="vis-bar" style="height:65%; transition-delay:0.1s"></div>
+            <div class="vis-bar" style="height:45%; transition-delay:0.2s"></div>
+            <div class="vis-bar" style="height:80%; transition-delay:0.3s"></div>
+            <div class="vis-bar" style="height:55%; transition-delay:0.4s"></div>
+            <div class="vis-bar" style="height:90%; transition-delay:0.5s"></div>
+            <div class="vis-bar" style="height:70%; transition-delay:0.6s"></div>
+            <div class="vis-bar" style="height:95%; transition-delay:0.7s"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section class="section metrics" id="results">
+    <div class="container">
+      <div class="metrics-grid">
+        <div class="metric reveal">
+          <div class="metric-value" data-target="40" data-suffix="+">0+</div>
+          <div class="metric-label">Hours Saved Per Month</div>
+        </div>
+        <div class="metric reveal reveal-delay-1">
+          <div class="metric-value" data-target="3" data-suffix="x">0x</div>
+          <div class="metric-label">Faster Response Times</div>
+        </div>
+        <div class="metric reveal reveal-delay-2">
+          <div class="metric-value" data-target="95" data-suffix="%">0%</div>
+          <div class="metric-label">Fewer Manual Errors</div>
+        </div>
+        <div class="metric reveal reveal-delay-3">
+          <div class="metric-value" data-target="2" data-suffix="x">0x</div>
+          <div class="metric-label">Revenue Growth Capacity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials">
+    <div class="container">
+      <div style="text-align:center;" class="reveal">
+        <p class="section-label">What Owners Say</p>
+        <h2 class="section-heading">Real Results From<br>Real Business Owners</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+          </div>
+          <blockquote>"We were drowning in admin. Now our follow-ups, scheduling, and invoicing run on autopilot. I got 15 hours a week back."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MR</div>
+            <div>
+              <div class="testimonial-name">Marcus Rivera</div>
+              <div class="testimonial-role">Owner, Rivera HVAC Services</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+          </div>
+          <blockquote>"The ROI was immediate. Within two weeks, our lead response time dropped from 4 hours to under 5 minutes. Sales jumped 30%."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SK</div>
+            <div>
+              <div class="testimonial-name">Sarah Kim</div>
+              <div class="testimonial-role">Founder, Elevate Property Management</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+          </div>
+          <blockquote>"I was skeptical about automation but these guys made it painless. They understood my business and built exactly what I needed."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JT</div>
+            <div>
+              <div class="testimonial-name">James Torres</div>
+              <div class="testimonial-role">CEO, Torres Logistics Group</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section final-cta" id="book">
+    <div class="container reveal">
+      <p class="section-label">Ready to Scale?</p>
+      <h2>Your Business Should Work<br>For You — Not the Other Way Around</h2>
+      <p>Book a free 30-minute strategy call. We'll map your biggest time drains and show you exactly how to automate them. No pressure, no pitch — just a plan.</p>
+      <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <a href="#" class="btn btn-primary" style="font-size:18px; padding:20px 44px;">
+          Book Your Free Call Now
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+      <p style="margin-top:20px; font-size:14px; color:var(--text-muted);">Free. No obligation. Takes 30 minutes.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-text">&copy; 2026 AutoOps. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      const spans = hamburger.querySelectorAll('span');
+      if (mobileMenu.classList.contains('open')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+      } else {
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      }
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        const spans = hamburger.querySelectorAll('span');
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          // Trigger visual animations
+          const bars = entry.target.querySelector('.vis-bars');
+          if (bars) bars.classList.add('animate');
+          const workflow = entry.target.querySelector('.vis-workflow');
+          if (workflow) workflow.classList.add('animate');
+
+          // Trigger counter animation
+          const counter = entry.target.querySelector('.metric-value');
+          if (counter && !counter.dataset.animated) {
+            counter.dataset.animated = 'true';
+            animateCounter(counter);
+          }
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Counter animation
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1500;
+      const start = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = current + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+  </script>
+</body>
+</html>
